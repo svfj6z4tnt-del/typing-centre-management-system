@@ -14,9 +14,9 @@ app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 UPLOAD_FOLDER = os.path.join(app.instance_path, "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-ALLOWED_EXTENSIONS = {"pdf", "jpg", "jpeg", "png"}
-
 DATABASE = os.path.join(app.instance_path, "typing_centre.db")
+
+ALLOWED_EXTENSIONS = {"pdf", "jpg", "jpeg", "png"}
 
 ALLOWED_SERVICES = [
     "New Visa Application",
@@ -32,7 +32,6 @@ ALLOWED_SERVICES = [
     "Medical Insurance"
 ]
 
-# These are illustrative demo checklists, not official requirements.
 SERVICE_DOCUMENTS = {
     "New Visa Application": [
         "Dummy passport sample",
@@ -93,7 +92,6 @@ create_tables()
 # HOME / DASHBOARD
 @app.route("/")
 def home():
-
     connection = get_connection()
     cursor = connection.cursor()
 
@@ -130,7 +128,7 @@ def home():
     connection.close()
 
     return render_template(
-        "base.html",
+        "index.html",
         total_customers=total_customers,
         total_requests=total_requests,
         pending_requests=pending_requests,
@@ -142,9 +140,7 @@ def home():
 # ADD CUSTOMER
 @app.route("/add_customer", methods=["GET", "POST"])
 def add_customer():
-
     if request.method == "POST":
-
         name = request.form["name"].strip()
         phone = request.form["phone"].strip()
         email = request.form.get("email", "").strip()
@@ -155,13 +151,10 @@ def add_customer():
         connection = get_connection()
         cursor = connection.cursor()
 
-        cursor.execute(
-            """
+        cursor.execute("""
             INSERT INTO customers (name, phone, email)
             VALUES (?, ?, ?)
-            """,
-            (name, phone, email)
-        )
+        """, (name, phone, email))
 
         connection.commit()
         connection.close()
@@ -174,7 +167,6 @@ def add_customer():
 # VIEW AND SEARCH CUSTOMERS
 @app.route("/customers")
 def view_customers():
-
     search = request.args.get("search", "")
 
     connection = get_connection()
@@ -197,9 +189,7 @@ def view_customers():
 # ADD NEW REQUEST
 @app.route("/add_request", methods=["GET", "POST"])
 def add_request():
-
     if request.method == "POST":
-
         customer_id = request.form["customer_id"]
         service = request.form["service"]
         description = request.form.get("description", "")
@@ -208,14 +198,11 @@ def add_request():
         connection = get_connection()
         cursor = connection.cursor()
 
-        cursor.execute(
-            """
+        cursor.execute("""
             INSERT INTO requests
             (customer_id, service, description, follow_up_date)
             VALUES (?, ?, ?, ?)
-            """,
-            (customer_id, service, description, follow_up_date)
-        )
+        """, (customer_id, service, description, follow_up_date))
 
         connection.commit()
         connection.close()
@@ -239,7 +226,6 @@ def add_request():
 # VIEW REQUESTS
 @app.route("/requests")
 def view_requests():
-
     connection = get_connection()
     cursor = connection.cursor()
 
@@ -262,7 +248,6 @@ def view_requests():
 # UPDATE REQUEST STATUS
 @app.route("/update_status/<int:request_id>", methods=["POST"])
 def update_status(request_id):
-
     status = request.form.get("status")
 
     allowed_statuses = [
@@ -292,7 +277,6 @@ def update_status(request_id):
 # VIEW FOLLOW-UPS
 @app.route("/follow_ups")
 def view_follow_ups():
-
     connection = get_connection()
     cursor = connection.cursor()
 
@@ -322,21 +306,16 @@ def view_follow_ups():
 # CUSTOMER PORTAL
 @app.route("/customer_portal")
 def customer_portal():
-
     return render_template(
         "customer_portal.html",
         services=ALLOWED_SERVICES
     )
 
 
-# CUSTOMER APPLICATION SUBMISSION + DOCUMENT UPLOADS
+# CUSTOMER APPLICATION SUBMISSION
 @app.route("/customer_application", methods=["POST"])
 def customer_application():
-
-    customer_name = request.form.get(
-        "customer_name", ""
-    ).strip()
-
+    customer_name = request.form.get("customer_name", "").strip()
     phone = request.form.get("phone", "").strip()
     service = request.form.get("service", "").strip()
 
@@ -344,12 +323,11 @@ def customer_application():
         return "Please enter valid application details.", 400
 
     required_documents = SERVICE_DOCUMENTS[service]
-
     uploaded_files = []
+    connection = None
 
     try:
         for i, expected_label in enumerate(required_documents):
-
             file = request.files.get(f"document_{i}")
             submitted_label = request.form.get(
                 f"document_label_{i}", ""
@@ -368,13 +346,12 @@ def customer_application():
                     "Only PDF, JPG, JPEG and PNG files are accepted."
                 )
 
-            stored_filename = f"{uuid.uuid4().hex}.{safe_name.rsplit('.', 1)[1].lower()}"
-
-            file_path = os.path.join(
-                UPLOAD_FOLDER,
-                stored_filename
+            stored_filename = (
+                f"{uuid.uuid4().hex}."
+                f"{safe_name.rsplit('.', 1)[1].lower()}"
             )
 
+            file_path = os.path.join(UPLOAD_FOLDER, stored_filename)
             file.save(file_path)
 
             uploaded_files.append({
@@ -395,7 +372,6 @@ def customer_application():
         application_id = cursor.lastrowid
 
         for uploaded in uploaded_files:
-
             cursor.execute("""
                 INSERT INTO application_documents
                 (application_id, document_name, stored_filename)
@@ -410,12 +386,11 @@ def customer_application():
         connection.close()
 
     except Exception as error:
-
         for uploaded in uploaded_files:
             if os.path.exists(uploaded["path"]):
                 os.remove(uploaded["path"])
 
-        if "connection" in locals():
+        if connection:
             connection.rollback()
             connection.close()
 
@@ -429,10 +404,9 @@ def customer_application():
     """
 
 
-# STAFF APPLICATIONS DASHBOARD
+# STAFF APPLICATIONS
 @app.route("/applications")
 def view_applications():
-
     connection = get_connection()
     cursor = connection.cursor()
 
@@ -467,7 +441,6 @@ def view_applications():
     methods=["POST"]
 )
 def update_application_status(application_id):
-
     status = request.form.get("status")
 
     allowed_statuses = [
@@ -483,14 +456,11 @@ def update_application_status(application_id):
     connection = get_connection()
     cursor = connection.cursor()
 
-    cursor.execute(
-        """
+    cursor.execute("""
         UPDATE applications
         SET status = ?
         WHERE application_id = ?
-        """,
-        (status, application_id)
-    )
+    """, (status, application_id))
 
     connection.commit()
     connection.close()

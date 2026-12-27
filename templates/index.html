@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2 class="logo">TCM.</h2>
+        <p class="sidebar-subtitle">MANAGEMENT SYSTEM</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/add_customer">Add Customer</a>
+            <a href="/customers">Customers</a>
+            <a href="/add_request">New Request</a>
+            <a href="/requests">All Requests</a>
+            <a href="/follow_ups">Follow-ups</a>
+            <a href="/customer_portal">Customer Portal</a>
+            <a href="/applications">Applications</a>
+        </nav>
+
+        <p class="sidebar-footer">Typing Centre Manager</p>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">WORKSPACE</p>
+                <h1>Dashboard</h1>
+            </div>
+            <span class="status-label">Management Portal</span>
+        </header>
+
+        <section class="welcome">
+            <p class="eyebrow">OVERVIEW</p>
+            <h2>Welcome to your workspace.</h2>
+            <p>Manage customers, service requests and follow-ups in one place.</p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Customers</p>
+                <h2>{{ total_customers }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Requests</p>
+                <h2>{{ total_requests }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Requests</p>
+                <h2>{{ pending_requests }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed Requests</p>
+                <h2>{{ completed_requests }}</h2>
+            </div>
+
+        </section>
+
+        <section class="quick-actions">
+            <p class="eyebrow">LATEST ACTIVITY</p>
+            <h2>Recent Requests</h2>
+            <p>Your five latest service requests.</p>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in recent_requests %}
+                        <tr>
+                            <td>#{{ item[0] }}</td>
+                            <td>{{ item[1] }}</td>
+                            <td>{{ item[2] }}</td>
+                            <td>{{ item[3] }}</td>
+                            <td>{{ item[4] }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5">No requests yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="quick-actions">
+            <p class="eyebrow">QUICK ACCESS</p>
+            <h2>What would you like to do?</h2>
+
+            <div class="action-links">
+                <a href="/add_customer">Add Customer</a>
+                <a href="/add_request">Create Request</a>
+                <a href="/customers">View Customers</a>
+                <a href="/follow_ups">View Follow-ups</a>
+            </div>
+        </section>
+
+    </main>
+</div>
+{% endblock %}
