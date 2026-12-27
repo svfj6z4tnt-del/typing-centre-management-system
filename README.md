@@ -131,33 +131,32 @@ http://127.0.0.1:5000
 
 ## Screenshots
 
-### Dashboard
+### Dashboard Overview
 
-![Dashboard](screenshots/Screenshot%202026-12-27%20at%208.29.52%20PM.png)
+![Dashboard Overview](screenshots/Screenshot%202026-12-27%20at%208.29.52%20PM.png)
 
-### Customer Management
+### Dashboard Additional View
 
-![Customer Management](screenshots/Screenshot%202026-12-27%20at%208.30.00%20PM.png)
+![Dashboard Additional View](screenshots/Screenshot%202026-12-27%20at%208.30.00%20PM.png)
 
-### Service Requests
+### Add Customer
 
-![Service Requests](screenshots/Screenshot%202026-12-27%20at%208.30.12%20PM.png)
+![Add Customer](screenshots/Screenshot%202026-12-27%20at%208.30.12%20PM.png)
 
-### Follow-up Management
+### Customer Records
 
-![Follow-up Management](screenshots/Screenshot%202026-12-27%20at%208.30.46%20PM.png)
+![Customer Records](screenshots/Screenshot%202026-12-27%20at%208.30.46%20PM.png)
 
-### Customer Application Portal
+### New Service Request
+![New Service Request](screenshots/Screenshot%202026-12-27%20at%208.30.56%20PM.png)
 
-![Customer Portal](screenshots/Screenshot%202026-12-27%20at%208.30.56%20PM.png)
+### All Requests
 
-### Application Submission
+![All Requests](screenshots/Screenshot%202026-12-27%20at%208.31.08%20PM.png)
 
-![Application Submission](screenshots/Screenshot%202026-12-27%20at%208.31.08%20PM.png)
+### Follow ups
 
-### Staff Application Management
-
-![Staff Applications](screenshots/Screenshot%202026-12-27%20at%208.31.16%20PM.png)
+![Follow ups](screenshots/Screenshot%202026-12-27%20at%208.31.16%20PM.png)
 
 ## Future Improvements
 
