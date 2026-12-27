@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Applications</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>TCM.</h2>
+        <p>Typing Centre Manager</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/customer_portal">Customer Portal</a>
+            <a href="/applications">Applications</a>
+            <a href="/customers">Customers</a>
+            <a href="/requests">Requests</a>
+            <a href="/follow_ups">Follow-ups</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <h1>Customer Applications</h1>
+        <p>Review submitted customer applications.</p>
+
+        <table>
+
+            <tr>
+                <th>Reference</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Service</th>
+                <th>Documents Received</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+
+            {% for application in applications %}
+
+            <tr>
+
+                <td>
+                    TCM-{{ "%05d"|format(application[0]) }}
+                </td>
+
+                <td>{{ application[1] }}</td>
+
+                <td>{{ application[2] }}</td>
+
+                <td>{{ application[3] }}</td>
+
+                <td>{{ application[6] }}</td>
+
+                <td>
+
+                    <form method="POST"
+                          action="/update_application_status/{{ application[0] }}">
+
+                        <select name="status">
+
+                            <option value="New"
+                                {% if application[4] == "New" %}selected{% endif %}>
+                                New
+                            </option>
+
+                            <option value="Pending"
+                                {% if application[4] == "Pending" %}selected{% endif %}>
+                                Pending
+                            </option>
+
+                            <option value="In Progress"
+                                {% if application[4] == "In Progress" %}selected{% endif %}>
+                                In Progress
+                            </option>
+
+                            <option value="Completed"
+                                {% if application[4] == "Completed" %}selected{% endif %}>
+                                Completed
+                            </option>
+
+                        </select>
+
+                        <button type="submit">Update</button>
+
+                    </form>
+
+                </td>
+
+                <td>{{ application[5] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <br>
+
+        <a href="/">Back to Dashboard</a>
+
+    </main>
+
+</div>
+
+</body>
+</html>

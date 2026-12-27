@@ -1,5 +1,7 @@
+
 venv/
 __pycache__/
 *.pyc
 instance/*.db
+instance/uploads/
 .DS_Store

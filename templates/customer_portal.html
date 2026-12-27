@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>TCM.</h2>
+        <p>Typing Centre Manager</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/customer_portal">Customer Portal</a>
+            <a href="/applications">Applications</a>
+            <a href="/customers">Customers</a>
+            <a href="/requests">Requests</a>
+            <a href="/follow_ups">Follow-ups</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <h1>Customer Application Portal</h1>
+        <p>Submit a service application.</p>
+
+        <form method="POST"
+              action="/customer_application"
+              enctype="multipart/form-data">
+
+            <label>Customer Name</label>
+            <input type="text"
+                   name="customer_name"
+                   placeholder="Enter customer name"
+                   required>
+
+            <label>Phone Number</label>
+            <input type="tel"
+                   name="phone"
+                   placeholder="Enter phone number"
+                   required>
+
+            <label>Select Service</label>
+
+            <select name="service" id="service" required>
+                <option value="">Choose a service</option>
+
+                {% for service in services %}
+                <option value="{{ service }}">{{ service }}</option>
+                {% endfor %}
+
+            </select>
+
+            <div id="documents" style="display:none; margin-top:20px;">
+
+                <h2>Required Documents</h2>
+
+                <p>
+                    Demo checklist only. These are not official
+                    government document requirements.
+                </p>
+
+                <div id="documentList"></div>
+
+            </div>
+
+            <button type="submit"
+                    id="submitButton"
+                    style="display:none; margin-top:20px;">
+                Submit Application
+            </button>
+
+        </form>
+
+    </main>
+
+</div>
+
+<script>
+
+const requirements = {
+    "New Visa Application": [
+        "Dummy passport sample",
+        "Dummy photograph"
+    ],
+
+    "Family Visa": [
+        "Dummy sponsor document",
+        "Dummy passport sample",
+        "Dummy photograph"
+    ],
+
+    "Family Visa Renewal": [
+        "Dummy passport sample",
+        "Dummy visa sample"
+    ],
+
+    "Visit Visa": [
+        "Dummy passport sample",
+        "Dummy photograph"
+    ],
+
+    "Visa Renewal": [
+        "Dummy passport sample",
+        "Dummy visa sample"
+    ],
+
+    "Abu Dhabi Visa Services": [
+        "Dummy application document"
+    ],
+
+    "Emirates ID": [
+        "Dummy identity document"
+    ],
+
+    "Emirates ID Renewal": [
+        "Dummy identity document"
+    ],
+
+    "Medical Fitness": [
+        "Dummy application document"
+    ],
+
+    "Passport Renewal": [
+        "Dummy passport sample"
+    ],
+
+    "Medical Insurance": [
+        "Dummy insurance application"
+    ]
+};
+
+
+const serviceSelect = document.getElementById("service");
+const documentsSection = document.getElementById("documents");
+const documentList = document.getElementById("documentList");
+const submitButton = document.getElementById("submitButton");
+
+
+serviceSelect.addEventListener("change", function () {
+
+    const selectedService = this.value;
+
+    documentList.innerHTML = "";
+
+    if (!selectedService || !requirements[selectedService]) {
+
+        documentsSection.style.display = "none";
+        submitButton.style.display = "none";
+
+        return;
+    }
+
+    documentsSection.style.display = "block";
+    submitButton.style.display = "inline-block";
+
+
+    requirements[selectedService].forEach((doc, i) => {
+
+        const wrapper = document.createElement("div");
+
+        wrapper.style.marginBottom = "20px";
+
+        const label = document.createElement("label");
+
+        label.textContent = doc;
+
+        const file = document.createElement("input");
+
+        file.type = "file";
+        file.name = `document_${i}`;
+        file.accept = ".pdf,.jpg,.jpeg,.png";
+        file.required = true;
+
+        const hidden = document.createElement("input");
+
+        hidden.type = "hidden";
+        hidden.name = `document_label_${i}`;
+        hidden.value = doc;
+
+        wrapper.appendChild(label);
+        wrapper.appendChild(file);
+        wrapper.appendChild(hidden);
+
+        documentList.appendChild(wrapper);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
