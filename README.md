@@ -8,7 +8,7 @@ Typing centres handle different customer services and applications, which can in
 
 This project explores how a simple digital management system can organize these processes and make information easier for staff to manage.
 
-The system was developed using Python, Flask, SQLite, HTML, and CSS.
+The system was developed using Python, Flask, SQLite, HTML, CSS, and JavaScript.
 
 ## Features
 
@@ -64,6 +64,7 @@ typing-centre-manager/
 │
 ├── templates/
 │   ├── base.html
+│   ├── index.html
 │   ├── add_customer.html
 │   ├── view_customers.html
 │   ├── add_request.html
@@ -75,6 +76,15 @@ typing-centre-manager/
 ├── static/
 │   └── css/
 │       └── style.css
+│
+├── screenshots/
+│   ├── Screenshot 2026-12-27 at 8.29.52 PM.png
+│   ├── Screenshot 2026-12-27 at 8.30.00 PM.png
+│   ├── Screenshot 2026-12-27 at 8.30.12 PM.png
+│   ├── Screenshot 2026-12-27 at 8.30.46 PM.png
+│   ├── Screenshot 2026-12-27 at 8.30.56 PM.png
+│   ├── Screenshot 2026-12-27 at 8.31.08 PM.png
+│   └── Screenshot 2026-12-27 at 8.31.16 PM.png
 │
 ├── README.md
 └── .gitignore
@@ -121,12 +131,42 @@ http://127.0.0.1:5000
 
 ## Screenshots
 
-Screenshots of the completed prototype will be added here.
+### Dashboard
 
-- Dashboard
-- Customer Management
-- Customer Application Portal
-- Staff Application Management
-- Follow-up Management
+![Dashboard](screenshots/Screenshot%202026-12-27%20at%208.29.52%20PM.png)
+
+### Customer Management
+
+![Customer Management](screenshots/Screenshot%202026-12-27%20at%208.30.00%20PM.png)
+
+### Service Requests
+
+![Service Requests](screenshots/Screenshot%202026-12-27%20at%208.30.12%20PM.png)
+
+### Follow-up Management
+
+![Follow-up Management](screenshots/Screenshot%202026-12-27%20at%208.30.46%20PM.png)
+
+### Customer Application Portal
+
+![Customer Portal](screenshots/Screenshot%202026-12-27%20at%208.30.56%20PM.png)
+
+### Application Submission
+
+![Application Submission](screenshots/Screenshot%202026-12-27%20at%208.31.08%20PM.png)
+
+### Staff Application Management
+
+![Staff Applications](screenshots/Screenshot%202026-12-27%20at%208.31.16%20PM.png)
 
 ## Future Improvements
+
+- Add secure staff login and role-based access.
+- Improve application security and file validation.
+- Add reporting and analytics.
+- Improve the interface for mobile devices.
+- Introduce automated customer notifications.
+
+## Important Note
+
+This project is an educational prototype. It is not intended for production use or for storing real customer information or identity documents.
