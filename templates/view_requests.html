@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Requests | Typing Centre Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2 class="logo">TCM.</h2>
+        <p class="sidebar-subtitle">MANAGEMENT SYSTEM</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/add_customer">Add Customer</a>
+            <a href="/customers">Customers</a>
+            <a href="/add_request">New Request</a>
+            <a href="/requests">All Requests</a>
+            <a href="/follow_ups">Follow-ups</a>
+        </nav>
+
+        <p class="sidebar-footer">Typing Centre Manager</p>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">SERVICE MANAGEMENT</p>
+                <h1>All Requests</h1>
+            </div>
+            <span class="status-label">Request Directory</span>
+        </header>
+
+        <section class="welcome">
+            <p class="eyebrow">REQUEST OVERVIEW</p>
+            <h2>Service Requests</h2>
+            <p>View customer requests and manage their progress.</p>
+        </section>
+
+        <section class="quick-actions">
+
+            <div style="overflow-x: auto;">
+
+                <table>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Follow-up Date</th>
+                    </tr>
+
+                    {% for item in requests %}
+                    <tr>
+                        <td>{{ item[0] }}</td>
+                        <td>{{ item[6] }}</td>
+                        <td>{{ item[2] }}</td>
+                        <td>{{ item[3] }}</td>
+
+                        <td>
+                            <form method="POST"
+                                  action="/update_status/{{ item[0] }}">
+
+                                <select name="status">
+                                    <option value="New"
+                                        {% if item[4] == "New" %}selected{% endif %}>
+                                        New
+                                    </option>
+
+                                    <option value="Pending"
+                                        {% if item[4] == "Pending" %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="In Progress"
+                                        {% if item[4] == "In Progress" %}selected{% endif %}>
+                                        In Progress
+                                    </option>
+
+                                    <option value="Completed"
+                                        {% if item[4] == "Completed" %}selected{% endif %}>
+                                        Completed
+                                    </option>
+                                </select>
+
+                                <button type="submit">Update</button>
+
+                            </form>
+                        </td>
+
+                        <td>{{ item[5] }}</td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="6">No requests found.</td>
+                    </tr>
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

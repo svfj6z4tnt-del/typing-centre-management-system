@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Customer | Typing Centre Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2 class="logo">TCM.</h2>
+        <p class="sidebar-subtitle">MANAGEMENT SYSTEM</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/add_customer">Add Customer</a>
+            <a href="/customers">Customers</a>
+            <a href="/add_request">New Request</a>
+            <a href="/requests">All Requests</a>
+            <a href="/follow_ups">Follow-ups</a>
+        </nav>
+
+        <p class="sidebar-footer">Typing Centre Manager</p>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">CUSTOMER MANAGEMENT</p>
+                <h1>Add New Customer</h1>
+            </div>
+            <span class="status-label">New Record</span>
+        </header>
+
+        <section class="welcome">
+            <p class="eyebrow">CUSTOMER DETAILS</p>
+            <h2>Register a customer</h2>
+            <p>Enter the customer's information below to create a new record.</p>
+        </section>
+
+        <section class="quick-actions">
+
+            <form method="POST">
+
+                <label>Customer Name</label>
+                <input type="text" name="name"
+                       placeholder="Enter customer name" required>
+
+                <label>Phone Number</label>
+                <input type="text" name="phone"
+                       placeholder="Enter phone number" required>
+
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter email address">
+
+                <button type="submit">Save Customer</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+

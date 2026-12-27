@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Follow-ups | Typing Centre Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2 class="logo">TCM.</h2>
+        <p class="sidebar-subtitle">MANAGEMENT SYSTEM</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/add_customer">Add Customer</a>
+            <a href="/customers">Customers</a>
+            <a href="/add_request">New Request</a>
+            <a href="/requests">All Requests</a>
+            <a href="/follow_ups">Follow-ups</a>
+        </nav>
+
+        <p class="sidebar-footer">Typing Centre Manager</p>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">CUSTOMER MANAGEMENT</p>
+                <h1>Customer Follow-ups</h1>
+            </div>
+            <span class="status-label">Follow-up Tracker</span>
+        </header>
+
+        <section class="welcome">
+            <p class="eyebrow">FOLLOW-UP OVERVIEW</p>
+            <h2>Stay on top of customer requests.</h2>
+            <p>View scheduled follow-ups and track the progress of each service request.</p>
+        </section>
+
+        <section class="quick-actions">
+
+            <h2>Scheduled Follow-ups</h2>
+
+            <div style="overflow-x: auto;">
+
+                <table>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Follow-up Date</th>
+                        <th>Status</th>
+                    </tr>
+
+                    {% for item in follow_ups %}
+                    <tr>
+                        <td>{{ item[0] }}</td>
+                        <td>{{ item[1] }}</td>
+                        <td>{{ item[2] }}</td>
+                        <td>
+    {% if item[3] and item[3] < today %}
+        <span class="overdue">Overdue</span>
+    {% elif item[3] %}
+        <span class="upcoming">{{ item[3] }}</span>
+    {% else %}
+        -
+    {% endif %}
+</td>
+                        <td>{{ item[4] }}</td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No follow-ups scheduled.</td>
+                    </tr>
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
